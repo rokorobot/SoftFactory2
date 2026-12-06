@@ -1,6 +1,6 @@
 # Run log
 
-Every agent run leaves one record. The rollout stages are counted from these records (preplan Part 3, `stages` in `change-classes.yaml`), and so will the dashboard (Layer 5).
+Every agent run that is not cancelled leaves one record. The rollout stages are counted from these records (preplan Part 3, `stages` in `change-classes.yaml`), and so will the dashboard (Layer 5).
 
 ## Where
 On the `run-log` branch of each repo, one file per run: `runs/<YYYY-MM>/<run id>-<attempt>-<agent>.json`. Each file is one JSON line. The branch has no common history with `main` and is never merged.
@@ -8,7 +8,7 @@ On the `run-log` branch of each repo, one file per run: `runs/<YYYY-MM>/<run id>
 The first run in a repo creates the branch. A new file per run means runs never edit each other's records. If two runs push at the same moment, the later push is rejected and its `log` job fails. That run is then missing from the log, and the failed job shows it.
 
 ## Who writes
-Today only the Reviewer (`.github/workflows/reviewer.yml`, job `log`). The job never runs the agent and never checks out PR code. A run that fails is still recorded, with `outcome: failed`. A bug in the record step never stops the review from being posted.
+Today only the Reviewer (`.github/workflows/reviewer.yml`, job `log`). The job never runs the agent and never checks out PR code. A run that fails is still recorded, with `outcome: failed`. A bug in the record step never stops the review from being posted. A run that was cancelled, usually because a newer commit on the PR superseded it, is not recorded. Usually the newer run records that PR instead. That is not guaranteed: if the newer run's review is skipped too, for example because the PR became a draft, neither run leaves a record until the PR's next review.
 
 Not recorded yet: interactive agent sessions, such as an Implementer run from a chat. Their PR report's "Run" line is the only record.
 

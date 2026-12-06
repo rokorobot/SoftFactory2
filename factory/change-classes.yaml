@@ -132,7 +132,7 @@ stages:
   stage_0:   # harnessable codebase
     max_check_seconds: 120         # format, lint, type check and filtered tests: one command, fresh sandbox
   stage_1:   # instructions + Reviewer
-    run_log: required              # every agent run in the window has a run-log record
+    run_log: required              # every agent run in the window that was not cancelled has a run-log record
     window_reviewed_prs: 10        # consecutive merged PRs that the Reviewer reviewed at their head commit
     max_reviewer_misses: 0         # `reviewer-miss`: a BLOCK-level problem a human found that the Reviewer passed
     max_false_blocks: 1            # `reviewer-false-block`: a BLOCK the human overrode because the Reviewer was wrong.
