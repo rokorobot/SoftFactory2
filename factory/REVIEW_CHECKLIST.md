@@ -43,7 +43,7 @@ There is no factory report and often no spec. The PR description is the ask for 
 |---|---|---|---|---|---|
 | A1 | BLOCK | all | LLM | The PR does what the ask says, and every requirement ID is addressed. | Map each requirement to a hunk in the diff and, for code, a test. List any unmapped one. |
 | A2 | BLOCK | all | LLM | The PR does nothing the ask did not include. | List every changed file that no requirement explains. Drive-by refactors count. |
-| A3 | WARN | all | LLM | The PR is one concern. | If the report's summary needs "and" to join two unrelated changes, FAIL. |
+| A3 | WARN | all | LLM | The PR is one concern. | If the report's summary needs "and" to join two unrelated changes, FAIL. Exception: a factory release update is one concern, however many changes the release holds, because a product cannot take part of a release. That is a PR whose `.copier-answers.yml` moves `_commit` to a release tag, and whose report says `copier update` produced every change. FAIL it only if it also changes something the release did not. |
 | A4 | WARN | all | CI `diff_size` | Diff size fits the change class limit. | Copy the gate result. |
 | A5 | BLOCK | specs | LLM | A new or changed spec will fit in one PR. | The spec has a size estimate, it uses the rate in `SPEC_TEMPLATE.md`, and it is within `max_diff_lines` of the spec's change class in `change-classes.yaml`. FAIL if it is missing or over the limit. |
 
@@ -114,3 +114,6 @@ Record every add, change, or retirement with date and the incident or PR that ca
 - 2026-11-11: Reviewer now runs through claude-code-action with no shell or GitHub access; a workflow step posts its report. Delivery rule reworded to match.
 - 2026-11-12: every FAIL and UNSURE now carries a failure class from `FAILURE_TAXONOMY.md`, so findings can be counted.
 - 2026-11-12: added A5. Spec 001 of humanoid-lease-quote was approved at 11 FRs, built to 489 lines, and had to be split after the work was done.
+- 2026-11-14: the "Human-authored PRs" heading names rollout stages 0-1 instead of weeks 1-2 (SoftFactory2 PR #16), after the preplan moved to stages.
+- 2026-11-14: calibration signals. A false positive is now a `reviewer-false-block` label, a BLOCK overridden because the Reviewer was wrong. An override that accepts a risk the Reviewer found correctly no longer counts (SoftFactory2 PR #17). This entry was missed at the time; the Reviewer flagged it on humanoid-lease-quote PR #10.
+- 2026-12-06: A3 treats a factory release update as one concern. humanoid-lease-quote PR #10 (update to v0.3.0) got an A3 WARN it could not fix, because a product cannot split a release.
