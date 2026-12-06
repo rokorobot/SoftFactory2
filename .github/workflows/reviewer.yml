@@ -261,10 +261,11 @@ jobs:
           if-no-files-found: error
 
       - name: Write the run record
-        # Runs even when an earlier step failed, so failed runs are counted too. It never fails the
-        # job: a bug here must not stop the report from being posted. If no valid record comes out,
-        # the `log` job writes a fallback record instead.
-        if: always()
+        # Runs even when an earlier step failed, so failed runs are counted too. Not when the run was
+        # cancelled (a newer commit superseded it): that is not a failure of the Reviewer. It never
+        # fails the job: a bug here must not stop the report from being posted. If no valid record
+        # comes out, the `log` job writes a fallback record instead.
+        if: ${{ !cancelled() }}
         continue-on-error: true
         env:
           EXEC_FILE: ${{ steps.review.outputs.execution_file }}
@@ -309,7 +310,7 @@ jobs:
           mv run-record.tmp run-record.json # only a complete record is ever uploaded
           cat run-record.json
 
-      - if: always()
+      - if: ${{ !cancelled() }}
         continue-on-error: true
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -337,8 +338,10 @@ jobs:
 
   log:
     # Saves this run's record to the `run-log` branch. Never runs the agent, never checks out PR code.
+    # A cancelled run is not recorded: `always()` would run this job even after a cancel, and log a
+    # superseded review as `failed`, which would inflate the failure counts the stages use.
     needs: review
-    if: always() && needs.review.result != 'skipped'
+    if: ${{ !cancelled() && needs.review.result != 'skipped' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:

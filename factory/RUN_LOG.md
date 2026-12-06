@@ -8,7 +8,7 @@ On the `run-log` branch of each repo, one file per run: `runs/<YYYY-MM>/<run id>
 The first run in a repo creates the branch. A new file per run means runs never edit each other's records. If two runs push at the same moment, the later push is rejected and its `log` job fails. That run is then missing from the log, and the failed job shows it.
 
 ## Who writes
-Today only the Reviewer (`.github/workflows/reviewer.yml`, job `log`). The job never runs the agent and never checks out PR code. A run that fails is still recorded, with `outcome: failed`. A bug in the record step never stops the review from being posted.
+Today only the Reviewer (`.github/workflows/reviewer.yml`, job `log`). The job never runs the agent and never checks out PR code. A run that fails is still recorded, with `outcome: failed`. A bug in the record step never stops the review from being posted. A run that was cancelled, usually because a newer commit on the PR superseded it, is not recorded: the newer run's record covers that PR.
 
 Not recorded yet: interactive agent sessions, such as an Implementer run from a chat. Their PR report's "Run" line is the only record.
 
