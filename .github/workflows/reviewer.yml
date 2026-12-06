@@ -11,7 +11,7 @@
 # - Everything from the PR is handed over as data: files in review-input/, and its code in a
 #   folder outside the working directory, so its CLAUDE.md and AGENTS.md are not loaded as instructions.
 #   Nothing from the PR is ever executed.
-# - Every run leaves one record on the `run-log` branch (factory/RUN_LOG.md), written by the
+# - Every run that is not cancelled leaves one record on the `run-log` branch (factory/RUN_LOG.md), written by the
 #   `log` job, which never runs the agent. Failed runs are recorded too.
 # - The agent can only read. It has no write, shell, network or MCP tools. Its report comes back
 #   as structured output and is checked before it leaves the runner: it must name the commit
